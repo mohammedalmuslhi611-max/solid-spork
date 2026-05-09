@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zero Track | منصة مبتكري الألعاب</title>
+<meta name="theme-color" content="#00e5ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<style>
+html { scroll-behavior: smooth; }
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0,229,255,.08), transparent 25%),
+    radial-gradient(circle at 80% 40%, rgba(0,255,179,.06), transparent 25%),
+    radial-gradient(circle at 50% 80%, rgba(255,255,255,.03), transparent 30%);
+  animation: bgMove 15s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mouse-glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,229,255,.12), transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  z-index: 0;
+  transition: left .05s, top .05s;
+}
+
+@keyframes floatLogo {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes bgMove {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+:root {
+  --bg: #050b1f;
+  --card: #0b1633;
+  --primary: #00e5ff;
+  --primary2: #00bcd4;
+  --text: #fff;
+  --muted: #9fb4d1;
+  --success: #00ffb3;
+  --warning: #ffcc00;
+  --danger: #ff4d4d;
+  --shadow: 0 10px 40px rgba(0,0,0,.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: linear-gradient(180deg, #020817, #050b1f);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+button, input, textarea { font-family: 'Cairo', sans-serif; }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  padding: 14px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(5,11,31,.75);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+.nav-logo {
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.nav-logo span { color: var(--primary); }
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.nav-links a:hover { color: var(--primary); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 100px 20px 60px;
+  background: radial-gradient(circle at top, #0a1d4a, #050b1f);
+  position: relative;
+  z-index: 1;
+}
+
+.hero-logo-img {
+  position: absolute;
+  top: 90px; left: 30px;
+  width: 80px; height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(0,229,255,.45);
+  background: #071226;
+  padding: 6px;
+  filter: drop-shadow(0 0 20px rgba(0,229,255,.35));
+  animation: floatLogo 4s ease-in-out infinite;
+}
+
+.logo {
+  font-size: 4.5rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  animation: fadeInUp .7s ease both;
+}
+
+.logo span {
+  color: var(--primary);
+  text-shadow: 0 0 30px rgba(0,229,255,.5);
+}
+
+.subtitle {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 1.1rem;
+  animation: fadeInUp .9s ease both;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeInUp 1.1s ease both;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+  font-size: .95rem;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  color: #00131a;
+  box-shadow: 0 0 25px rgba(0,229,255,.25);
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.15);
+  color: white;
+}
+
+.secondary:hover {
+  background: rgba(255,255,255,.05);
+  border-color: var(--primary);
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  display: none;
+  min-height: 100vh;
+  padding: 100px 20px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.section.active { display: block; }
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ===== ABOUT SECTION ===== */
+#aboutSection {
+  display: block;
+  padding: 80px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.about-card {
+  background: linear-gradient(135deg, #0a1d4a 0%, #071226 100%);
+  border: 1px solid rgba(0,229,255,.2);
+  border-radius: 28px;
+  padding: 50px 45px;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: -80px; left: -80px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(0,229,255,.07), transparent 70%);
+  pointer-events: none;
+}
+
+.about-card::after {
+  content: '';
+  position: absolute;
+  bottom: -50px; right: -50px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(0,255,179,.05), transparent 70%);
+  pointer-events: none;
+}
+
+.about-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,229,255,.1);
+  border: 1px solid rgba(0,229,255,.28);
+  color: var(--primary);
+  font-size: .82rem;
+  font-weight: 700;
+  padding: 7px 18px;
+  border-radius: 999px;
+  margin-bottom: 1.4rem;
+  letter-spacing: .5px;
+}
+
+.about-title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 1.2rem;
+  line-height: 1.35;
+}
+
+.about-title span { color: var(--primary); }
+
+.about-text {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 2.1;
+  max-width: 750px;
+  margin-bottom: 2.2rem;
+}
+
+.about-divider {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,.07);
+  margin: 0 0 2rem;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.about-feature {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 20px;
+  padding: 22px 16px;
+  text-align: center;
+  transition: .25s;
+  cursor: default;
+}
+
+.about-feature:hover {
+  border-color: rgba(0,229,255,.35);
+  background: rgba(0,229,255,.07);
+  transform: translateY(-4px);
+}
+
+.about-feature .f-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.about-feature .f-label {
+  font-size: .88rem;
+  font-weight: 700;
+  color: #e0eeff;
+}
+
+/* ===== STATS SECTION ===== */
+#statsSection {
+  display: block;
+  padding: 0 20px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background: linear-gradient(180deg, #0d1838, #091124);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 22px;
+  padding: 28px 24px;
+  text-align: center;
+  transition: .25s;
+}
+
+.stat-card:hover {
+  border-color: rgba(0,229,255,.25);
+  transform: translateY(-3px);
+}
+
+.stat-num {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--primary);
+  display: block;
+  text-shadow: 0 0 20px rgba(0,229,255,.3);
+}
+
+.stat-lbl {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-top: 6px;
+}
+
+/* ===== PANEL ===== */
+.panel {
+  background: rgba(11,22,51,.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 28px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+.panel-title {
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  font-weight: 900;
+}
+
+/* ===== INPUTS ===== */
+.input, .textarea, .select {
+  width: 100%;
+  padding: 15px 18px;
+  margin-top: 12px;
+  border-radius: 16px;
+  background: #071022;
+  border: 1px solid rgba(255,255,255,.08);
+  color: white;
+  outline: none;
+  transition: .25s;
+  font-size: .95rem;
+}
+
+.input:focus, .textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(0,229,255,.08);
+}
+
+.textarea { min-height: 130px; resize: none; }
+
+/* ===== SERVICES ===== */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.service {
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.06);
+  padding: 22px;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: .25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.service:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0,229,255,.35);
+}
+
+.service.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 25px rgba(0,229,255,.25);
+  background: rgba(0,229,255,.08);
+}
+
+.service h3 { font-size: 1rem; margin-bottom: 8px; }
+
+.price { color: var(--primary); font-weight: 900; font-size: 1.2rem; }
+
+/* ===== ADMIN ===== */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat { background: linear-gradient(180deg, #0d1838, #091124); padding: 22px; border-radius: 22px; border: 1px solid rgba(255,255,255,.06); }
+.stat-label { color: var(--muted); margin-bottom: 8px; font-size: .9rem; }
+.stat-value { font-size: 2rem; font-weight: 900; }
+
+.toolbar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+
+.order-card { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); padding: 22px; border-radius: 24px; margin-bottom: 15px; }
+
+.order-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+
+.badge { padding: 6px 14px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+.new      { background: rgba(255,204,0,.18); color: #ffdd57; }
+.progress { background: rgba(0,229,255,.15); color: #6aefff; }
+.done     { background: rgba(0,255,179,.16); color: #72ffd2; }
+
+.actions { display: flex; gap: 8px; margin-top: 15px; flex-wrap: wrap; }
+
+.small-btn { padding: 9px 14px; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-family: 'Cairo', sans-serif; background: rgba(255,255,255,.07); color: white; transition: .2s; }
+.small-btn:hover { background: rgba(255,255,255,.12); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  top: 25px; left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: #071423;
+  padding: 14px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(0,229,255,.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+  z-index: 9999;
+  font-weight: 700;
+  font-size: .9rem;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===== LOGIN OVERLAY ===== */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+}
+
+.login-box { width: 380px; max-width: 95%; }
+
+/* ===== SECTION HEADER ===== */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,229,255,.1);
+  border: 1px solid rgba(0,229,255,.25);
+  color: var(--primary);
+  font-size: .82rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 1.2rem;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-size: .85rem;
+  border-top: 1px solid rgba(255,255,255,.05);
+  position: relative;
+  z-index: 1;
+}
+
+footer span { color: var(--primary); }
+
+@media (max-width: 700px) {
+  .logo { font-size: 2.8rem; }
+  .panel-title { font-size: 1.5rem; }
+  .about-card { padding: 30px 22px; }
+  .about-title { font-size: 1.5rem; }
+  nav { padding: 12px 18px; }
+  .nav-links { gap: 12px; }
+  .hero-logo-img { width: 55px; height: 55px; top: 80px; left: 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="mouse-glow" id="mouseGlow"></div>
+<div id="toast" class="toast"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Zero <span>Track</span></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="goHome(); return false;">الرئيسية</a></li>
+    <li><a href="#aboutSection" onclick="smoothTo('aboutSection'); return false;">من نحن</a></li>
+    <li><a href="#pricingSection" onclick="smoothTo('pricingSection'); return false;">الأسعار</a></li>
+    <li><a href="#" onclick="openOrders(); return false;">اطلب الآن</a></li>
+    <li><a href="#" onclick="openAdminLogin(); return false;">الإدارة</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <img src="الشعار.png" alt="Zero Track Logo" class="hero-logo-img">
+  <div class="logo">Zero <span>Track</span></div>
+  <div class="subtitle">Global Student Services Platform</div>
+  <div class="hero-buttons">
+    <button class="btn primary" onclick="openOrders()">ابدأ الآن</button>
+    <button class="btn secondary" onclick="smoothTo('aboutSection')">من نحن</button>
+    <button class="btn secondary" onclick="openAdminLogin()">لوحة الإدارة</button>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="aboutSection">
+  <div class="container">
+    <div class="about-card">
+      <div class="about-badge">✦ من نحن</div>
+      <div class="about-title">
+        منصة <span>Zero Track</span><br>للخدمات التعليمية الرقمية
+      </div>
+      <p class="about-text">
+        نحن منصة متخصصة في الخدمات التعليمية الرقمية، نسعى لجعل التعلم أكثر متعةً وفعالية من خلال برمجة الروبوتات وتصميم الألعاب التعليمية عبر Scratch وKahoot. كما نوفر خدمات مساندة في إنشاء العروض التقديمية وتصميم المحتوى البصري والبرمجة البسيطة لدعم مسيرتكم التعليمية والمهنية.
+      </p>
+      <hr class="about-divider">
+      <div class="about-grid">
+        <div class="about-feature">
+          <div class="f-icon">📊</div>
+          <div class="f-label">ألعاب Kahoot</div>
+        </div>
+        <div class="about-feature">
+          <div class="f-icon">🤖</div>
+          <div class="f-label">برمجة روبوتات</div>
+        </div>
+        <div class="about-feature">
+          <div class="f-icon">🧩</div>
+          <div class="f-label">Scratch</div>
+        </div>
+        <div class="about-feature">
+          <div class="f-icon">🖼️</div>
+          <div class="f-label">عروض تقديمية</div>
+        </div>
+        <div class="about-feature">
+          <div class="f-icon">💻</div>
+          <div class="f-label">برامج بسيطة</div>
+        </div>
+        <div class="about-feature">
+          <div class="f-icon">🎨</div>
+          <div class="f-label">محتوى بصري</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS SECTION -->
+<section id="statsSection">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-num">+50</span>
+        <div class="stat-lbl">طالب مستفيد</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">6</span>
+        <div class="stat-lbl">خدمات متخصصة</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">100%</span>
+        <div class="stat-lbl">رضا العملاء</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">24/7</span>
+        <div class="stat-lbl">دعم فوري</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING SECTION -->
+<section id="pricingSection" style="display:block;padding:0 20px 80px;position:relative;z-index:1">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:35px">
+      <div class="section-tag" style="display:inline-flex">✦ قائمة الأسعار</div>
+      <h2 style="font-size:2rem;font-weight:900;margin-top:10px">خدماتنا وأسعارها</h2>
+      <p style="color:var(--muted);margin-top:8px;font-size:.95rem">أسعار شفافة بدون رسوم خفية</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px">
+
+      <!-- Kahoot -->
+      <div class="price-row-card">
+        <div class="prc-icon">📊</div>
+        <div class="prc-info">
+          <div class="prc-name">ألعاب Kahoot</div>
+          <div class="prc-desc">تصميم اختبارات تفاعلية تعليمية</div>
+        </div>
+        <div class="prc-badge">1 OMR</div>
+      </div>
+
+      <!-- روبوتات -->
+      <div class="price-row-card">
+        <div class="prc-icon">🤖</div>
+        <div class="prc-info">
+          <div class="prc-name">برمجة روبوتات</div>
+          <div class="prc-desc">بناء وتبرمج روبوتات تعليمية</div>
+        </div>
+        <div class="prc-badge">1 OMR</div>
+      </div>
+
+      <!-- Scratch -->
+      <div class="price-row-card">
+        <div class="prc-icon">🧩</div>
+        <div class="prc-info">
+          <div class="prc-name">تصميم ألعاب Scratch</div>
+          <div class="prc-desc">ألعاب بسيطة ومشاريع مدرسية</div>
+        </div>
+        <div class="prc-badge prc-teal">800 بيسة</div>
+      </div>
+
+      <!-- عروض -->
+      <div class="price-row-card">
+        <div class="prc-icon">🖼️</div>
+        <div class="prc-info">
+          <div class="prc-name">عروض تقديمية</div>
+          <div class="prc-desc">تصميم سلايدات احترافية</div>
+        </div>
+        <div class="prc-badge prc-teal">500 بيسة</div>
+      </div>
+
+      <!-- برامج بسيطة -->
+      <div class="price-row-card">
+        <div class="prc-icon">💻</div>
+        <div class="prc-info">
+          <div class="prc-name">تصميم برامج بسيطة</div>
+          <div class="prc-desc">تطوير تطبيقات ومشاريع برمجية</div>
+        </div>
+        <div class="prc-badge">1 OMR</div>
+      </div>
+
+      <!-- محتوى بصري -->
+      <div class="price-row-card" style="border-color:rgba(255,204,0,.25)">
+        <div class="prc-icon">🎨</div>
+        <div class="prc-info">
+          <div class="prc-name">إعلانات ومحتوى بصري</div>
+          <div class="prc-desc">تصميم إعلانات وهوية بصرية</div>
+        </div>
+        <div style="text-align:left">
+          <div class="prc-badge prc-warn">500 بيسة</div>
+          <div style="font-size:.7rem;color:var(--warning);margin-top:4px;text-align:center">سعر مقترح</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:30px">
+      <button class="btn primary" onclick="openOrders()" style="padding:16px 40px;font-size:1rem">اطلب الآن 🚀</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.price-row-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, rgba(11,22,51,.95), rgba(7,16,34,.95));
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 22px;
+  padding: 20px 22px;
+  transition: .25s;
+}
+.price-row-card:hover {
+  border-color: rgba(0,229,255,.3);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0,0,0,.3);
+}
+.prc-icon { font-size: 2rem; flex-shrink: 0; }
+.prc-info { flex: 1; }
+.prc-name { font-size: 1rem; font-weight: 900; color: #fff; margin-bottom: 4px; }
+.prc-desc { font-size: .82rem; color: var(--muted); }
+.prc-badge {
+  background: rgba(0,229,255,.12);
+  border: 1px solid rgba(0,229,255,.3);
+  color: var(--primary);
+  font-weight: 900;
+  font-size: .95rem;
+  padding: 8px 16px;
+  border-radius: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.prc-teal {
+  background: rgba(0,255,179,.1);
+  border-color: rgba(0,255,179,.3);
+  color: #00ffb3;
+}
+.prc-warn {
+  background: rgba(255,204,0,.12);
+  border-color: rgba(255,204,0,.3);
+  color: var(--warning);
+}
+</style>
+
+<!-- ORDER SECTION -->
+<section class="section" id="orderSection">
+  <div class="container">
+    <div class="panel">
+      <div class="section-tag">✦ خدمة جديدة</div>
+      <div class="panel-title">طلب خدمة جديدة</div>
+
+      <input id="studentName" class="input" placeholder="اسم الطالب الكامل">
+
+      <div class="services">
+        <div class="service" onclick="selectService(this,'ألعاب Kahoot',1)">
+          <h3>📊 ألعاب Kahoot</h3>
+          <div class="price">1 OMR</div>
+        </div>
+        <div class="service" onclick="selectService(this,'برمجة روبوتات',1)">
+          <h3>🤖 برمجة روبوتات</h3>
+          <div class="price">1 OMR</div>
+        </div>
+        <div class="service" onclick="selectService(this,'تصميم ألعاب Scratch',0.8)">
+          <h3>🧩 تصميم ألعاب Scratch</h3>
+          <div class="price">800 بيسة</div>
+        </div>
+        <div class="service" onclick="selectService(this,'عروض تقديمية',0.5)">
+          <h3>🖼️ عروض تقديمية</h3>
+          <div class="price">500 بيسة</div>
+        </div>
+        <div class="service" onclick="selectService(this,'تصميم برامج بسيطة',1)">
+          <h3>💻 تصميم برامج بسيطة</h3>
+          <div class="price">1 OMR</div>
+        </div>
+        <div class="service" onclick="selectService(this,'إعلانات ومحتوى بصري',0.5)">
+          <h3>🎨 إعلانات ومحتوى بصري</h3>
+          <div class="price">500 بيسة <span style="font-size:.7rem;color:var(--muted)">(مقترح)</span></div>
+        </div>
+      </div>
+
+      <textarea id="orderDesc" class="textarea" placeholder="اكتب تفاصيل الطلب..."></textarea>
+
+      <button class="btn primary" style="width:100%;margin-top:18px" onclick="createOrder()">إرسال الطلب 🚀</button>
+      <button class="btn secondary" style="width:100%;margin-top:10px" onclick="goHome()">العودة للرئيسية</button>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN SECTION -->
+<section class="section" id="adminSection">
+  <div class="container">
+
+    <div class="dashboard">
+      <div class="stat">
+        <div class="stat-label">إجمالي الطلبات</div>
+        <div class="stat-value" id="totalOrders">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">طلبات جديدة</div>
+        <div class="stat-value" id="newOrders">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">قيد التنفيذ</div>
+        <div class="stat-value" id="progressOrders">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">الأرباح</div>
+        <div class="stat-value" id="profits">0 OMR</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <input id="searchInput" class="input" style="flex:1;margin-top:0" placeholder="بحث باسم الطالب..." oninput="renderOrders()">
+        <button class="btn secondary" onclick="goHome()">خروج</button>
+      </div>
+      <div id="ordersContainer"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LOGIN OVERLAY -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="panel login-box">
+    <div class="panel-title">🔐 دخول الإدارة</div>
+    <input type="password" id="adminPassword" class="input" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')loginAdmin()">
+    <button class="btn primary" style="width:100%;margin-top:15px" onclick="loginAdmin()">دخول</button>
+    <button class="btn secondary" style="width:100%;margin-top:10px" onclick="closeAdminLogin()">إلغاء</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="mainFooter">
+  <p>© 2025 <span>Zero Track</span> — جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- AI CHAT BUTTON -->
+<button id="chatToggleBtn" onclick="toggleChat()" style="position:fixed;bottom:20px;left:20px;width:58px;height:58px;border:none;border-radius:50%;background:linear-gradient(135deg,#00e5ff,#00bcd4);color:#00131a;font-size:1.5rem;cursor:pointer;z-index:10000;box-shadow:0 8px 25px rgba(0,229,255,.35)">🤖</button>
+
+<!-- AI CHAT BOX -->
+<div id="chatBox" style="display:none;position:fixed;bottom:90px;left:20px;width:340px;background:#0b1633;border:1px solid rgba(0,229,255,.2);border-radius:22px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6);z-index:9999">
+  <div style="padding:14px 18px;background:linear-gradient(135deg,#00e5ff,#00bcd4);color:#00131a;font-weight:900;display:flex;justify-content:space-between;align-items:center">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span>🤖</span>
+      <div>
+        <div style="font-size:.95rem">Zero Track AI</div>
+        <div style="font-size:.7rem;font-weight:400;opacity:.7">مساعد ذكي · يرد على كل شيء</div>
+      </div>
+    </div>
+    <span onclick="toggleChat()" style="cursor:pointer;font-size:1.2rem;opacity:.7">✕</span>
+  </div>
+
+  <div id="chatMessages" style="height:310px;overflow-y:auto;padding:14px;background:#081226;display:flex;flex-direction:column;gap:8px">
+    <div class="ai-bubble">
+      أهلاً بك في <strong>Zero Track</strong>! 👋<br>أنا مساعدك الذكي، اسألني عن أي شيء — الخدمات، الأسعار، البرمجة، أو أي سؤال آخر!
+    </div>
+  </div>
+
+  <div id="typingIndicator" style="display:none;padding:6px 14px;background:#081226;color:#9fb4d1;font-size:.8rem">
+    <span class="typing-dot">●</span><span class="typing-dot">●</span><span class="typing-dot">●</span> AI يكتب...
+  </div>
+
+  <div style="display:flex;padding:10px;background:#091124;gap:8px;border-top:1px solid rgba(255,255,255,.05)">
+    <input id="chatInput" placeholder="اسألني أي شيء..." onkeydown="if(event.key==='Enter'&&!event.shiftKey)sendChat()" style="flex:1;padding:11px 14px;border:none;border-radius:12px;background:#050b1f;color:white;font-family:'Cairo',sans-serif;font-size:.88rem;outline:none;border:1px solid rgba(255,255,255,.06)">
+    <button id="sendBtn" onclick="sendChat()" style="padding:11px 16px;border:none;border-radius:12px;background:#00e5ff;font-weight:bold;cursor:pointer;font-family:'Cairo',sans-serif;color:#00131a;transition:.2s;flex-shrink:0">إرسال</button>
+  </div>
+</div>
+
+<style>
+.ai-bubble {
+  background: #101f42;
+  padding: 11px 14px;
+  border-radius: 14px 14px 14px 4px;
+  max-width: 88%;
+  font-size: .9rem;
+  line-height: 1.6;
+  color: #e0eeff;
+  align-self: flex-start;
+  border: 1px solid rgba(0,229,255,.08);
+}
+.user-bubble {
+  background: linear-gradient(135deg,#00e5ff,#00bcd4);
+  color: #00131a;
+  padding: 11px 14px;
+  border-radius: 14px 14px 4px 14px;
+  max-width: 88%;
+  font-size: .9rem;
+  line-height: 1.6;
+  align-self: flex-end;
+  font-weight: 700;
+}
+.typing-dot {
+  animation: blink 1.2s infinite;
+  font-size: .6rem;
+  margin: 0 1px;
+}
+.typing-dot:nth-child(2) { animation-delay: .2s; }
+.typing-dot:nth-child(3) { animation-delay: .4s; }
+@keyframes blink {
+  0%,80%,100% { opacity: .2; }
+  40% { opacity: 1; }
+}
+</style>
+
+<!-- LOADER -->
+<div id="loader" style="position:fixed;inset:0;background:#050b1f;display:flex;justify-content:center;align-items:center;z-index:99999;transition:.5s opacity">
+  <div style="text-align:center">
+    <div style="width:65px;height:65px;border:4px solid rgba(255,255,255,.08);border-top:4px solid #00e5ff;border-radius:50%;animation:spin 1s linear infinite;margin:auto"></div>
+    <h2 style="margin-top:20px;color:#fff;font-family:'Cairo',sans-serif">Zero <span style="color:#00e5ff">Track</span></h2>
+  </div>
+</div>
+
+<!-- PWA INSTALL BTN placeholder -->
+<div id="installBtnWrap"></div>
+
+<script>
+let selectedService = null;
+let selectedPrice = 0;
+let failedAttempts = 0;
+
+// ===== UTILS =====
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.innerText = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function smoothTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===== SECTION TOGGLE =====
+function hideAll() {
+  document.getElementById('hero').style.display = 'none';
+  document.getElementById('aboutSection').style.display = 'none';
+  document.getElementById('statsSection').style.display = 'none';
+  document.getElementById('pricingSection').style.display = 'none';
+  document.getElementById('orderSection').style.display = 'none';
+  document.getElementById('adminSection').style.display = 'none';
+  document.getElementById('mainFooter').style.display = 'none';
+}
+
+function showHome() {
+  document.getElementById('hero').style.display = 'flex';
+  document.getElementById('aboutSection').style.display = 'block';
+  document.getElementById('statsSection').style.display = 'block';
+  document.getElementById('pricingSection').style.display = 'block';
+  document.getElementById('orderSection').style.display = 'none';
+  document.getElementById('adminSection').style.display = 'none';
+  document.getElementById('mainFooter').style.display = 'block';
+}
+
+function openOrders() {
+  hideAll();
+  document.getElementById('orderSection').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  showHome();
+  window.scrollTo(0, 0);
+  location.reload();
+}
+
+function openAdminLogin() {
+  document.getElementById('loginOverlay').style.display = 'flex';
+  setTimeout(() => document.getElementById('adminPassword').focus(), 200);
+}
+
+function closeAdminLogin() {
+  document.getElementById('loginOverlay').style.display = 'none';
+  document.getElementById('adminPassword').value = '';
+}
+
+function loginAdmin() {
+  if (failedAttempts >= 5) return toast('🔒 تم قفل تسجيل الدخول مؤقتاً');
+  const pass = document.getElementById('adminPassword').value;
+  if (pass === 'mai68') {
+    closeAdminLogin();
+    hideAll();
+    document.getElementById('adminSection').style.display = 'block';
+    window.scrollTo(0, 0);
+    renderOrders();
+    toast('✅ تم تسجيل الدخول');
+    failedAttempts = 0;
+  } else {
+    failedAttempts++;
+    toast('❌ كلمة المرور غير صحيحة (محاولة ' + failedAttempts + '/5)');
+  }
+}
+
+// ===== ORDER =====
+function selectService(el, service, price) {
+  document.querySelectorAll('.service').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  selectedService = service;
+  selectedPrice = price;
+}
+
+function createOrder() {
+  const name = document.getElementById('studentName').value.trim();
+  const desc = document.getElementById('orderDesc').value.trim();
+  if (!name || !desc || !selectedService) return toast('⚠️ أكمل البيانات المطلوبة');
+
+  const orders = JSON.parse(localStorage.getItem('zt_orders') || '[]');
+  orders.push({
+    id: Date.now(),
+    name, service: selectedService,
+    price: selectedPrice, desc,
+    status: 'جديد',
+    date: new Date().toLocaleString('ar')
+  });
+  localStorage.setItem('zt_orders', JSON.stringify(orders));
+  playNotify();
+  toast('تم إرسال الطلب بنجاح 🚀');
+  setTimeout(() => location.reload(), 1300);
+}
+
+// ===== ADMIN RENDER =====
+function updateStatus(id, status) {
+  const orders = JSON.parse(localStorage.getItem('zt_orders') || '[]');
+  const idx = orders.findIndex(o => o.id === id);
+  if (idx > -1) { orders[idx].status = status; localStorage.setItem('zt_orders', JSON.stringify(orders)); }
+  toast('✅ الحالة: ' + status);
+  renderOrders();
+}
+
+function deleteOrder(id) {
+  if (!confirm('هل تريد حذف هذا الطلب؟')) return;
+  const orders = JSON.parse(localStorage.getItem('zt_orders') || '[]').filter(o => o.id !== id);
+  localStorage.setItem('zt_orders', JSON.stringify(orders));
+  renderOrders();
+  toast('🗑️ تم الحذف');
+}
+
+function renderOrders() {
+  const container = document.getElementById('ordersContainer');
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const orders = JSON.parse(localStorage.getItem('zt_orders') || '[]');
+
+  let total = orders.length, newC = 0, progC = 0, profits = 0;
+  container.innerHTML = '';
+
+  orders.forEach(order => {
+    if (order.status === 'جديد')   newC++;
+    if (order.status === 'جاري')   progC++;
+    if (order.status === 'مكتمل')  profits += order.price;
+    if (search && !order.name.toLowerCase().includes(search)) return;
+
+    const bc = order.status === 'جديد' ? 'new' : order.status === 'جاري' ? 'progress' : 'done';
+
+    container.innerHTML += `
+    <div class="order-card">
+      <div class="order-top">
+        <div>
+          <h3 style="font-size:1rem">${order.name}</h3>
+          <p style="color:var(--muted);font-size:.85rem">${order.service}</p>
+        </div>
+        <div class="badge ${bc}">${order.status}</div>
+      </div>
+      <p style="font-size:.93rem;color:#cdd9f0">${order.desc}</p>
+      <div style="margin-top:10px;color:var(--muted);font-size:.82rem">${order.date} — ${order.price} OMR</div>
+      <div class="actions">
+        <button class="small-btn" onclick="updateStatus(${order.id},'جديد')">جديد</button>
+        <button class="small-btn" onclick="updateStatus(${order.id},'جاري')">جاري</button>
+        <button class="small-btn" onclick="updateStatus(${order.id},'مكتمل')">مكتمل</button>
+        <button class="small-btn" style="background:rgba(255,77,77,.2);color:#ff7b7b" onclick="deleteOrder(${order.id})">حذف</button>
+      </div>
+    </div>`;
+  });
+
+  if (!orders.length) container.innerHTML = '<div style="text-align:center;color:var(--muted);padding:40px">لا توجد طلبات حالياً</div>';
+
+  document.getElementById('totalOrders').innerText = total;
+  document.getElementById('newOrders').innerText = newC;
+  document.getElementById('progressOrders').innerText = progC;
+  document.getElementById('profits').innerText = profits.toFixed(2) + ' OMR';
+}
+
+// ===== AI CHAT (Claude API) =====
+const chatHistory = [];
+
+const SYSTEM_PROMPT = `أنت مساعد ذكي لمنصة "Zero Track" التعليمية الرقمية. ردودك دائماً بالعربية، موجزة وودية ومفيدة.
+
+معلومات المنصة:
+- الاسم: Zero Track — منصة للخدمات التعليمية الرقمية
+- الهدف: جعل التعلم أكثر متعة وفعالية
+
+قائمة الخدمات والأسعار:
+1. ألعاب Kahoot — 1 ريال عماني (اختبارات تفاعلية تعليمية)
+2. برمجة روبوتات — 1 ريال عماني (بناء وبرمجة روبوتات تعليمية)
+3. تصميم ألعاب Scratch — 800 بيسة (ألعاب ومشاريع مدرسية)
+4. عروض تقديمية — 500 بيسة (تصميم سلايدات احترافية)
+5. تصميم برامج بسيطة — 1 ريال عماني (تطبيقات ومشاريع برمجية)
+6. إعلانات ومحتوى بصري — 500 بيسة (سعر مقترح، تصميم إعلانات وهوية بصرية)
+
+طريقة الطلب: عبر الموقع — الزر "اطلب الآن"
+التواصل مع الإدارة: عبر لوحة الإدارة في الموقع
+
+يمكنك الإجابة على أي سؤال عام أيضاً — برمجة، تعليم، تقنية، أو أي موضوع آخر. كن مفيداً دائماً.`;
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  const box = document.getElementById('chatMessages');
+  const typing = document.getElementById('typingIndicator');
+  const sendBtn = document.getElementById('sendBtn');
+
+  // Add user message
+  box.innerHTML += `<div class="user-bubble">${escapeHtml(msg)}</div>`;
+  input.value = '';
+  sendBtn.disabled = true;
+  sendBtn.style.opacity = '.5';
+  typing.style.display = 'block';
+  box.scrollTop = box.scrollHeight;
+
+  // Add to history
+  chatHistory.push({ role: 'user', content: msg });
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM_PROMPT,
+        messages: chatHistory
+      })
+    });
+
+    const data = await response.json();
+    const reply = data.content?.[0]?.text || 'عذراً، حدث خطأ. حاول مرة أخرى.';
+
+    chatHistory.push({ role: 'assistant', content: reply });
+
+    typing.style.display = 'none';
+    box.innerHTML += `<div class="ai-bubble">${formatReply(reply)}</div>`;
+
+  } catch (err) {
+    typing.style.display = 'none';
+    box.innerHTML += `<div class="ai-bubble">عذراً، تعذّر الاتصال. تحقق من الإنترنت وحاول مجدداً 🔄</div>`;
+  }
+
+  sendBtn.disabled = false;
+  sendBtn.style.opacity = '1';
+  box.scrollTop = box.scrollHeight;
+}
+
+function escapeHtml(text) {
+  return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function formatReply(text) {
+  return escapeHtml(text)
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/\n/g, '<br>');
+}
+
+function toggleChat() {
+  const box = document.getElementById('chatBox');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+}
+
+// ===== SOUND =====
+function playNotify() {
+  try {
+    const audio = new Audio('https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg');
+    audio.volume = 0.2;
+    audio.play().catch(() => {});
+  } catch(e) {}
+}
+
+// ===== MOUSE GLOW =====
+document.addEventListener('mousemove', (e) => {
+  const g = document.getElementById('mouseGlow');
+  g.style.left = e.clientX + 'px';
+  g.style.top  = e.clientY + 'px';
+});
+
+// ===== LOADER =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.style.opacity = '0';
+    loader.style.pointerEvents = 'none';
+    setTimeout(() => loader.remove(), 500);
+  }, 1200);
+});
+
+// ===== PWA =====
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const wrap = document.getElementById('installBtnWrap');
+  wrap.innerHTML = `<button onclick="installPWA()" class="btn secondary" style="position:fixed;bottom:20px;right:20px;z-index:9999;font-size:.85rem;padding:10px 18px">📱 تثبيت التطبيق</button>`;
+});
+
+function installPWA() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      document.getElementById('installBtnWrap').innerHTML = '';
+    });
+  }
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+// ===== DEVICE DETECT =====
+const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+setTimeout(() => toast(isMobile ? '📱 يمكنك تثبيت Zero Track كتطبيق!' : '💻 أنت تستخدم نسخة الكمبيوتر'), 1800);
+</script>
+</body>
+</html>
